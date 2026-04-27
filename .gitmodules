@@ -1,0 +1,6 @@
+[submodule "raw/website"]
+	path = raw/website
+	url = https://github.com/gleam-lang/website.git
+[submodule "raw/language-tour"]
+	path = raw/language-tour
+	url = https://github.com/gleam-lang/language-tour.git
