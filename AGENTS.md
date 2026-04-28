@@ -75,6 +75,63 @@ When new raw sources are added or updated:
 6. Update `wiki/index.md` — add/update entries in the score table
 7. Append to `wiki/log.md` using the structured format below
 
+#### Bulk Ingest with Sub-agents
+
+For bulk ingest, follow the **parallel read, sequential compile** pattern
+(inspired by [nvk/llm-wiki](https://github.com/nvk/llm-wiki)):
+
+**Phase 1 — Parallel Read:** Split raw sources into independent groups.
+Dispatch each group to a sub-agent that reads sources and produces
+structured notes (summary, key concepts, code examples, cross-reference
+candidates). Sub-agents write notes to a temporary staging area — they
+do NOT write to `wiki/` directly.
+
+**Phase 2 — Sequential Compile:** The main agent reads all notes from
+Phase 1 and compiles them into wiki pages. This ensures cross-references
+are consistent, pages are properly interlinked, and no duplicate or
+conflicting pages are created.
+
+**Phase 3 — Index & Log:** Update `wiki/index.md` score table and
+append to `wiki/log.md`.
+
+Key principles:
+- Sub-agents must never write to `wiki/` — only the main agent compiles
+- Each sub-agent group must be independent (no cross-group dependencies)
+- Notes should include: source paths, extracted concepts, code examples,
+  suggested page names, and cross-reference candidates
+
+#### Sub-agent Configuration
+
+Agent config: `.kiro/agents/wiki-reader.json`
+Staging area: `./tmp/`
+
+**wiki-linter** — Runs full lint (Step 1 script + Step 2 semantic checks).
+Agent config: `.kiro/agents/wiki-linter.json`
+Output: `./tmp/lint-report.md`
+
+#### Sub-agent Prompt Template
+
+Each Phase 1 sub-agent receives the following input:
+
+```
+## Input
+- Source group: <group name>
+- Files to read: <list of glob patterns>
+
+## Output
+Write a single file to ./tmp/<group-name>.md with this structure:
+
+### <suggested-page-name>
+**Sources**: <raw/ file paths read>
+**Key concepts**: <bullet points>
+**Code examples**:
+  ```gleam
+  <code from source>
+  ```
+**External links**: <URLs found but not fetched>
+**Cross-references**: <suggested [[wikilinks]] to other pages>
+```
+
 ### Query
 
 When answering questions about Gleam:
@@ -88,16 +145,25 @@ When answering questions about Gleam:
 
 Periodic health checks. Run when asked, or after a batch of ingests.
 
-**Checklist:**
+**Step 1 — Run `./scripts/wiki-lint.sh`** (deterministic, no LLM needed)
 
-1. **Orphan check**: wiki pages with no incoming `[[wikilinks]]`
-2. **Missing pages**: `[[wikilinks]]` that point to non-existent pages
-3. **Stale sources**: wiki pages whose `raw/` source has been updated since `last_verified`
-4. **Code check**: examples use deprecated syntax or violate conventions
-5. **Contradiction check**: conflicting claims between pages
-6. **Index sync**: all wiki pages listed in `index.md` with current scores
-7. **Frontmatter check**: all pages have required fields
-8. **Version check**: `gleam_version` in frontmatter vs current Gleam release
+This script checks:
+1. **Missing pages**: `[[wikilinks]]` that point to non-existent pages
+2. **Orphan check**: wiki pages with no incoming `[[wikilinks]]`
+3. **Frontmatter check**: all pages have required fields
+4. **Index sync**: all wiki pages listed in `index.md` with current scores
+5. **Stale tmp/ files**: leftover files from ingest phases
+
+Same input always produces same output regardless of model or context.
+
+**Step 2 — LLM sub-agent review** (judgment-based, run without prior conversation context)
+
+6. **Stale sources**: wiki pages whose `raw/` source has been updated since `last_verified`
+7. **Code check**: examples use deprecated syntax or violate conventions
+8. **Contradiction check**: conflicting claims between pages
+9. **Version check**: `gleam_version` in frontmatter vs current Gleam release
+
+Run as a sub-agent without the current session's context to reduce bias.
 
 **After lint, update:**
 - Fix what can be fixed automatically (broken links, missing index entries)
@@ -117,9 +183,15 @@ Periodic health checks. Run when asked, or after a batch of ingests.
 - **sources**: <raw/ paths or URLs processed>
 - **pages_created**: <list of new pages>
 - **pages_updated**: <list of updated pages>
+- **decisions**: <key choices made by the operator during this operation>
 - **issues_found**: <any problems detected>
 - **notes**: <free-form observations>
 ```
+
+**decisions field guidelines:**
+- Record operator choices that shaped the output (e.g., page structure, what to include/exclude, compilation strategy)
+- Include rejected alternatives when relevant (e.g., "per-version pages → rejected in favor of thematic pages")
+- This field preserves the *why* behind the wiki's structure for future sessions
 
 ## Index Format
 
