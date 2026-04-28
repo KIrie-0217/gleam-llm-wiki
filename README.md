@@ -23,7 +23,8 @@ gleam-llm-wiki/
 │   ├── concepts/         # Types, pattern matching, pipes, etc.
 │   ├── conventions/      # Coding conventions and anti-patterns
 │   └── reference/        # CLI, gleam.toml, operators, FFI
-├── AGENTS.md             # Schema for LLM agents
+├── AGENTS.md             # Schema for LLM agents (entry point)
+├── MAINTAINER.md         # Ingest, lint, and operational details
 └── README.md
 ```
 
