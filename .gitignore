@@ -1,3 +1,6 @@
+# Staging area for sub-agent notes
+tmp/
+
 # OS files
 .DS_Store
 Thumbs.db
