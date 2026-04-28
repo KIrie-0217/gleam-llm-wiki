@@ -25,6 +25,7 @@
 4. If the answer is novel and valuable, offer to save it as a new wiki page
 
 For maintenance operations (ingest, lint, supersession), see `MAINTAINER.md`.
+Lint must be delegated to the `wiki-linter` sub-agent — do not run lint checks directly.
 
 ## Gleam-Specific Rules
 
