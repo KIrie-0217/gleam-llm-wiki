@@ -8,8 +8,9 @@ related:
   - "[[coding-patterns]]"
   - "[[anti-patterns]]"
   - "[[gleam-toml]]"
+  - "[[javascript-target]]"
 confidence: high
-gleam_version: "1.12"
+gleam_version: "1.16"
 source_count: 1
 created: 2026-04-28
 updated: 2026-04-28
@@ -90,7 +91,9 @@ Module is a relative path to `.mjs` file:
 pub fn pokemon_badge_count() -> Int
 ```
 
-## Gleam Data in JavaScript (v1.13+)
+## Gleam Data in JavaScript
+
+Since v1.13, Gleam code compiled to JavaScript exposes a stable API for constructing Gleam data types from JS. See [[version-history]] for details.
 
 | Gleam | JavaScript |
 |-------|-----------|

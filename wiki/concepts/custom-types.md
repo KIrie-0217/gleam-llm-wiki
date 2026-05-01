@@ -18,8 +18,8 @@ related:
   - "[[breaking-changes]]"
   - "[[version-history]]"
 confidence: high
-gleam_version: "1.12"
-source_count: 8
+gleam_version: "1.16"
+source_count: 6
 created: 2026-04-28
 updated: 2026-04-28
 last_verified: 2026-04-28

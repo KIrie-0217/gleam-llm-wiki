@@ -13,7 +13,7 @@ related:
   - "[[type-system]]"
   - "[[lists]]"
 confidence: high
-gleam_version: "1.12"
+gleam_version: "1.16"
 source_count: 6
 created: 2026-04-28
 updated: 2026-04-28
@@ -81,7 +81,7 @@ pub fn main() {
 ```gleam
 pub fn main() {
   echo 100 == 50 + 50     // True
-  echo 1.5 != 0.1 *. 10.0 // True
+  echo 1.5 != 0.1 *. 10.0 // True — 0.1 *. 10.0 is 1.0, not 1.5
 }
 ```
 

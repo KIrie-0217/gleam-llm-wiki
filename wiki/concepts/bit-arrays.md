@@ -6,8 +6,9 @@ sources:
 related:
   - "[[primitive-types]]"
   - "[[externals]]"
+  - "[[javascript-target]]"
 confidence: high
-gleam_version: "1.12"
+gleam_version: "1.16"
 source_count: 1
 created: 2026-04-28
 updated: 2026-04-28
@@ -57,6 +58,23 @@ pub fn main() {
 }
 ```
 
-## JavaScript Limitations
+## JavaScript Target Support
 
-Bit array support is limited when compiling to JavaScript. Full support is planned for future versions.
+Bit array support on the JavaScript target has improved significantly since v1.4:
+
+| Feature | JS Support | Since |
+|---------|-----------|-------|
+| Construction / concatenation | ✅ | v0.21 |
+| Constants | ✅ | v0.32 |
+| `big` / `little` endianness | ✅ | v1.4 |
+| `signed` / `unsigned` | ✅ | v1.4 |
+| 32/64-bit `float` | ✅ | v1.4 |
+| `utf8` | ✅ | v1.4 |
+| `utf16` / `utf32` | ✅ | v1.11 |
+| `unit` option | ✅ | v1.10 |
+| 16-bit `float` | ✅ | v1.10 |
+| Non-byte-aligned segments | ✅ | v1.9 |
+| Dynamic-sized pattern segments | ✅ | v1.9 |
+| Compile-time byte-alignment errors | ✅ | v1.5 |
+
+Performance: bit array creation is 2–40x faster on JS since v1.6. Some advanced Erlang-specific options may still be unavailable. See [[javascript-target]] for details.

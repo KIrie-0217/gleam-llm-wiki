@@ -7,7 +7,7 @@ related:
   - "[[variables-and-constants]]"
   - "[[functions]]"
 confidence: high
-gleam_version: "1.12"
+gleam_version: "1.16"
 source_count: 1
 created: 2026-04-28
 updated: 2026-04-28

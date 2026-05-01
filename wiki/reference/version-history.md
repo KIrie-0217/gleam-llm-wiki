@@ -37,6 +37,21 @@ sources:
   - raw/website/posts/v0.34-multi-target-projects.djot
   - raw/website/posts/gleam-version-1.djot
   - raw/website/posts/gleam-v1.1.djot
+  - raw/website/posts/fault-tolerant-gleam.djot
+  - raw/website/posts/auto-imports-and-tolerant-expressions.djot
+  - raw/website/posts/supercharged-labels.djot
+  - raw/website/posts/convenient-code-actions.djot
+  - raw/website/posts/context-aware-compilation.djot
+  - raw/website/posts/improved-performance-and-publishing.djot
+  - raw/website/posts/gleam-gets-rename-variable.djot
+  - raw/website/posts/hello-echo-hello-git.djot
+  - raw/website/posts/global-rename-and-find-references.djot
+  - raw/website/posts/gleam-javascript-gets-30-percent-faster.djot
+  - raw/website/posts/no-more-dependency-management-headaches.djot
+  - raw/website/posts/formalising-external-apis.djot
+  - raw/website/posts/the-happy-holidays-2025-release.djot
+  - raw/website/posts/upgrading-hex-security.djot
+  - raw/website/posts/javascript-source-maps.djot
 related:
   - "[[breaking-changes]]"
   - "[[javascript-target]]"
@@ -46,9 +61,10 @@ related:
   - "[[pattern-matching]]"
   - "[[use-expressions]]"
   - "[[externals]]"
+  - "[[ffi-guide]]"
 confidence: high
-gleam_version: "1.1"
-source_count: 35
+gleam_version: "1.16"
+source_count: 50
 created: 2026-04-28
 updated: 2026-04-28
 last_verified: 2026-04-28
@@ -56,7 +72,7 @@ last_verified: 2026-04-28
 
 # Version History
 
-A timeline of every Gleam release from v0.1 to v1.1. For breaking changes with migration instructions, see [[breaking-changes]].
+A timeline of every Gleam release from v0.1 to v1.16. For breaking changes with migration instructions, see [[breaking-changes]]. No breaking changes have occurred since v1.0 (semantic versioning commitment).
 
 ## v0.1 — Hello Gleam (~April 2019)
 
@@ -198,6 +214,66 @@ Multi-target projects (per-expression target tracking). LSP shows HexDocs links.
 
 `@internal` attribute. Bun runtime support. Formatter auto-sorts imports. LSP: autocomplete imports, global goto definition. Dead code elimination improvements.
 
+## v1.2 — Fault Tolerant Gleam (May 2024)
+
+Fault tolerant compilation — compiler continues past errors, returning all at once. LSP import improvements (autocomplete, hover, go-to-definition on imports). Single-line pipe formatting. Improved `use` expression error messages. `let assert` exhaustiveness warnings. Unreachable code detection after `panic`. `gleam hex revert` command. Erlang module collision prevention.
+
+## v1.3 — Auto-imports and Tolerant Expressions (July 2024)
+
+LSP auto-imports from any module in project/dependencies. Expression-level fault tolerance. `gleam add` accepts version specifiers. Arithmetic in case clause guards. `/* @__PURE__ */` annotations for JS bundler dead-code elimination. Deprecation of comma-less list spread `[a..b]` in favour of `[a, ..b]`.
+
+## v1.4 — Supercharged Labels (August 2024)
+
+Label shorthand syntax: `date(year:, month:, day:)` when variable name matches label. LSP signature help. Dot-completion for record fields. `<>` string concatenation in constants. More JS bit array support (endianness, signed/unsigned, floats, utf8). LSP document symbols. Assert-to-case code action.
+
+## v1.5 — Convenient Code Actions (September 2024)
+
+Context-aware exhaustiveness errors with LSP code action to add missing patterns. `--no-print-progress` flag. Gleam version requirement detection in `gleam.toml` (auto-fix via `gleam fix`). Bit array string literals default to `utf8`. JS bit array byte-alignment errors at compile-time. LSP: local variable autocompletion.
+
+## v1.6 — Context Aware Compilation (November 2024)
+
+Context-aware type errors and LSP hover using programmer's import style. Erlang compilation daemon for faster builds. Custom type variant inference (narrower exhaustiveness, variant-specific field access). `gleam update` accepts specific package names. Optimised JS bit arrays (2–40x faster). Unsafe integer warnings on JS. LSP qualify/unqualify code actions.
+
+## v1.7 — Improved Performance and Publishing (January 2025)
+
+Faster record updates via monomorphisation. LSP: generate dynamic decoder. More secure Hex credential handling. Variant deprecation with `@deprecated`. Custom messages for `let assert` via `as`. JS bit array compile-time evaluation. LSP: sugar/desugar `use`, extract variable, expand function capture.
+
+## v1.8 — Gleam Gets "Rename Variable" (February 2025)
+
+LSP rename for local variables and function arguments. Erlang OTP27 `-doc` attribute integration. LSP: generate function from usage, pattern match on variable. `gleam deps tree` command. Result wrapping hints in type mismatch errors.
+
+## v1.9 — Hello Echo! Hello Git! (March 2025)
+
+**`echo` keyword** for debug printing with file path and line number; works in pipelines; build tool prevents publishing code with `echo`. **Git dependencies** in `gleam.toml`. Non-byte-aligned bit arrays on JS. LSP: go-to type definition, convert to/from pipeline, generate JSON encoder, inline variable. See [[externals]].
+
+## v1.10 — Global Rename and Find References (April 2025)
+
+Project-wide call reference graph — "find references" and rename across all modules. Improved exhaustiveness for string patterns. Better operator error messages with LSP quick-fix. JS bit array `unit` option and 16-bit floats. `gleam export package-information` command. Container images include SBoM and SLSA Provenance.
+
+## v1.11 — Gleam JavaScript Gets 30% Faster (June 2025)
+
+~30% faster JS via decision tree pattern matching compilation. **`assert` syntax** for testing with detailed panic info. **`gleam dev` command** and `dev/` source directory. Unused pure function return warning. JS bit array UTF-16/UTF-32 support. Windows ARM64 builds.
+
+## v1.12 — No More Dependency Management Headaches (August 2025)
+
+Improved dependency conflict error messages. Major update notifications. `echo` with custom messages (`echo expr as "label"`). JSDoc in JS output. Redundant comparison warnings. Erlang local function inlining. CommonJS module support (`.cjs`). More flexible list formatting.
+
+## v1.13 — Formalising External APIs (October 2025)
+
+**Formal JavaScript external API** for Gleam data types: `Type$Variant()`, `Type$isVariant()`, `Type$field()` functions. Replaces internal representations. Improved bit array exhaustiveness with interference-based pruning. Unused recursive argument detection. Redundant pattern alias warning (`_ as x` → `x`). See [[ffi-guide]].
+
+## v1.14 — The Happy Holidays 2025 Release (December 2025)
+
+`@external` annotation for external types (Erlang/TypeScript type definitions). Record update syntax in constants. `gleam deps outdated` command. Redundant module warnings. LSP type-directed autocompletion. LSP merge case branches code action.
+
+## v1.15 — Upgrading Hex Security (March 2026)
+
+**Hex OAuth2 authentication** — replaces username/password; MFA for write operations; short-lived tokens. String concatenation `<>` in case guards. LSP support for rename/hover/references in guards. Package quality publish checks (README required). Config key normalisation (`dev-dependencies` → `dev_dependencies`).
+
+## v1.16 — JavaScript Source Maps (April 2026)
+
+**JavaScript source maps** via `javascript.source_maps = true` in `gleam.toml`. Package-level fault tolerance (compilation continues past failed modules). Faster string pattern matching on JS (~30% for single-char prefixes). Constant list prepending. Confusable unicode character detection. Support for `.mts`, `.cts`, `.jsx`, `.tsx` extensions.
+
 ## Syntax Evolution Summary
 
 | Era | Types | Module access | List cons | Pipe | Error handling |
@@ -209,7 +285,7 @@ Multi-target projects (per-expression target tracking). LSP shows HexDocs links.
 | v0.9–v0.14 | `type` | `.` | `[x, ..xs]` | fancy | `try` |
 | v0.15 | `type` | `.` | `[x, ..xs]` | fancy | `try`, `#()` tuples |
 | v0.16–v0.24 | `type` | `.` | `[x, ..xs]` | fancy | `try` |
-| v0.25–v0.26 | `type` | `.` | `[x, ..xs]` | fancy | `use` (try deprecated) |
-| v0.27–v0.29 | `type` | `.` | `[x, ..xs]` | fancy | `use`, `let assert`, `panic` |
+| v0.25–v0.26 | `type` | `.` | `[x, ..xs]` | fancy | `use` + `try` (both valid) |
+| v0.27–v0.29 | `type` | `.` | `[x, ..xs]` | fancy | `use`, `let assert`, `panic` (try deprecated in v0.27, removed in v0.28) |
 | v0.30+ | `type` | `.` | `[x, ..xs]` | fancy | `use`, `let assert`, `panic`, `@external` |
 | v1.0+ | stable | stable | stable | stable | stable |

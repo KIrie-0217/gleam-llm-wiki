@@ -9,8 +9,8 @@ related:
   - "[[version-history]]"
   - "[[build-tool]]"
 confidence: high
-gleam_version: "1.12"
-source_count: 8
+gleam_version: "1.16"
+source_count: 1
 created: 2026-04-28
 updated: 2026-04-28
 last_verified: 2026-04-28
@@ -84,3 +84,14 @@ The language server has been a primary focus of Gleam development since its intr
 - **v0.34**: HexDocs links appended to hover documentation
 - **v1.0**: Identified as immature; primary focus for post-v1 development
 - **v1.1**: Autocomplete imports, global goto definition (into dependencies), compilation batching for performance
+- **v1.2**: Fault tolerant compilation — errors reported in real-time without blocking other diagnostics. Import hover, go-to-definition, and autocomplete improvements
+- **v1.3**: Auto-imports from any module in project/dependencies. Expression-level fault tolerance
+- **v1.4**: Signature help. Dot-completion for record fields. Document symbols. Assert-to-case code action
+- **v1.5**: Code action to add missing case patterns. Local variable autocompletion
+- **v1.6**: Context-aware hover using programmer's import style. Qualify/unqualify code actions. Custom type variant inference
+- **v1.7**: Generate dynamic decoder. Sugar/desugar `use`, extract variable, expand function capture code actions
+- **v1.8**: Rename local variables and function arguments. Generate function from usage. Pattern match on variable
+- **v1.9**: Go-to type definition. Convert to/from pipeline. Generate JSON encoder. Inline variable
+- **v1.10**: Project-wide find references and rename across all modules. Quick-fix for operator errors
+- **v1.14**: Type-directed autocompletion. Merge case branches code action. `@external` annotation for external types
+- **v1.15**: Rename/hover/references in guards. String concatenation `<>` in case guards

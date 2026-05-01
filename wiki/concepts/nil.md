@@ -8,7 +8,7 @@ related:
   - "[[custom-types]]"
   - "[[type-system]]"
 confidence: high
-gleam_version: "1.12"
+gleam_version: "1.16"
 source_count: 1
 created: 2026-04-28
 updated: 2026-04-28
@@ -40,3 +40,5 @@ pub fn main() {
 ```
 
 For representing the absence of a value, use [[results]] (`Result` with `Error(Nil)`) or `Option` from [[standard-library]].
+
+> **Convention**: Gleam strongly prefers `Result` over `Option` for fallible functions. `Option` exists in the standard library but using `Result` consistently avoids boilerplate from mixing the two types. See [[coding-patterns]] for details.

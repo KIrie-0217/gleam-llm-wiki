@@ -7,7 +7,7 @@ related:
   - "[[coding-patterns]]"
   - "[[ffi-guide]]"
 confidence: high
-gleam_version: "1.12"
+gleam_version: "1.16"
 source_count: 1
 created: 2026-04-28
 updated: 2026-04-28
@@ -54,10 +54,12 @@ my_library = { git = "https://github.com/my-project/my-library", ref = "a8b3c5d8
 ## Compilation
 
 ```toml
-gleam = ">= 1.15.0"              # compiler version requirement
+gleam = ">= 1.0.0"                # minimum compiler version — set to your project's actual requirement
 target = "erlang"                  # default target: "erlang" or "javascript"
 internal_modules = ["my_app/internal", "my_app/internal/*"]  # glob patterns
 ```
+
+The `gleam` key specifies the minimum compiler version required. An error is raised if the compiler version does not satisfy this requirement. Use `gleam fix` (v1.5+) to auto-detect and update this value based on features your code uses. See [[build-tool]] for details.
 
 ## Erlang Configuration
 

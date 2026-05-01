@@ -9,7 +9,7 @@ related:
   - "[[pipelines]]"
   - "[[custom-types]]"
 confidence: high
-gleam_version: "1.12"
+gleam_version: "1.16"
 source_count: 2
 created: 2026-04-28
 updated: 2026-04-28

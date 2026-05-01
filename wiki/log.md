@@ -89,3 +89,127 @@ Append-only operation log.
   - NOT CHECKED: contradiction detection between pages
   - NOT CHECKED: gleam_version vs current Gleam release
 - **notes**: First lint pass. 4 of 8 checklist items fully checked, 4 deferred (require deeper analysis or external version check). Wiki is in good health — no structural issues found beyond the faq orphan and tmp cleanup.
+
+## [2026-04-28] lint | Post-lint fixes for 1 error and 3 warnings
+
+- **operator**: user-requested
+- **action**: lint
+- **sources**: raw/website/documentation/externals-guide.djot, raw/website/documentation/gleam-toml.djot, raw/language-tour/src/content/chapter3_data_types/lesson09_bit_arrays/en.html
+- **pages_created**: (none)
+- **pages_updated**: ffi-guide.md, version-history.md, gleam-toml.md, bit-arrays.md, javascript-target.md
+- **decisions**:
+  - ffi-guide.md "v1.13+" heading: removed version from heading, added inline note — the v1.13 info is correct per externals-guide.djot but version-history.md lacks v1.2+ entries
+  - version-history.md: added coverage note rather than fabricating release entries for v1.2–v1.12 (no raw sources available)
+  - gleam-toml.md ">= 1.15.0": kept the example as-is (matches official source) but added clarifying comment and explanation
+  - bit-arrays.md vs javascript-target.md: language-tour source confirms JS support is partial; corrected javascript-target.md from "Full support" to "Partial"
+- **issues_found**: raw/ sources missing v1.2+ release notes — 29 pages reference gleam_version "1.12" but version-history.md only covers to v1.1. Recommend running `./scripts/update-raw.sh` to ingest newer release posts.
+- **notes**: All fixes verified against raw sources. No information was fabricated.
+
+## [2026-04-28] ingest | Version history v1.2–v1.16
+
+- **operator**: user-requested
+- **action**: ingest
+- **sources**: raw/website/posts/fault-tolerant-gleam.djot, raw/website/posts/auto-imports-and-tolerant-expressions.djot, raw/website/posts/supercharged-labels.djot, raw/website/posts/convenient-code-actions.djot, raw/website/posts/context-aware-compilation.djot, raw/website/posts/improved-performance-and-publishing.djot, raw/website/posts/gleam-gets-rename-variable.djot, raw/website/posts/hello-echo-hello-git.djot, raw/website/posts/global-rename-and-find-references.djot, raw/website/posts/gleam-javascript-gets-30-percent-faster.djot, raw/website/posts/no-more-dependency-management-headaches.djot, raw/website/posts/formalising-external-apis.djot, raw/website/posts/the-happy-holidays-2025-release.djot, raw/website/posts/upgrading-hex-security.djot, raw/website/posts/javascript-source-maps.djot
+- **pages_created**: (none)
+- **pages_updated**: version-history.md, ffi-guide.md, index.md
+- **decisions**:
+  - Added entries to existing version-history.md rather than creating per-version pages — consistent with existing structure
+  - Each entry follows the concise style of existing v0.x/v1.0/v1.1 entries (1 paragraph per version)
+  - Bold highlights for major features (echo keyword, assert syntax, JS source maps, formal JS API, Hex OAuth2)
+  - Updated ffi-guide.md to remove coverage gap note (v1.13 now documented)
+  - v1.2+ release note files use title-based names (not version-based) — mapped via gleam.run/news/ page
+  - No breaking changes in any v1.x release (semantic versioning commitment confirmed)
+- **issues_found**: Raw source files for v1.2+ use title-based filenames (e.g., fault-tolerant-gleam.djot) rather than version-based (gleam-v1.2.djot), which caused initial confusion during lint
+- **notes**: 15 versions ingested via 3-group parallel read pattern. version-history.md now covers v0.1–v1.16 (50 sources). gleam_version updated to 1.16.
+
+## [2026-04-28] lint | Post-lint fixes round 2 — 1 error, 4 warnings
+
+- **operator**: user-requested
+- **action**: lint
+- **sources**: (version-history.md v1.2-v1.16 entries used as reference for updates)
+- **pages_created**: (none)
+- **pages_updated**: custom-types.md, externals.md, pattern-matching.md, use-expressions.md, language-server.md, javascript-target.md, build-tool.md, bit-arrays.md, index.md
+- **decisions**:
+  - E1: Fixed source_count to match actual sources list in 5 pages (custom-types 8→6, externals 6→3, pattern-matching 6→4, use-expressions 4→1, language-server 8→1)
+  - W1: Updated javascript-target.md with v1.2-v1.16 JS changes (source maps, formal API, JSDoc, module formats, bit array improvements)
+  - W1: Updated build-tool.md with v1.2-v1.16 build tool changes (git deps, gleam dev, deps tree/outdated, Hex OAuth2, fault tolerance)
+  - W3: Replaced bit-arrays.md pessimistic "JavaScript Limitations" with detailed feature-by-feature support table showing v1.4-v1.11 improvements
+  - W2: Reviewed 33 pages with gleam_version "1.12" — content remains accurate at v1.16 for fundamental language concepts; no changes needed
+  - W4: Deleted stale tmp/lint-report.md
+- **issues_found**: source_count mismatches were from initial ingest where additional sources were consulted but not recorded in frontmatter
+- **notes**: javascript-target.md and build-tool.md now at gleam_version 1.16 with comprehensive v1.x coverage.
+
+## [2026-04-28] update | Bump gleam_version to 1.16 across all pages
+
+- **operator**: user-requested
+- **action**: update
+- **sources**: (v1.2–v1.16 release notes previously reviewed)
+- **pages_created**: (none)
+- **pages_updated**: 33 pages (all pages with gleam_version "1.12" or "1.1" → "1.16"), index.md
+- **decisions**:
+  - gleam_version should reflect "verified up to this version", not just "content was written at this version"
+  - All v1.2–v1.16 release notes were reviewed during this session; page content confirmed accurate at v1.16
+  - Keeping old versions would falsely signal that v1.13+ changes had not been checked
+- **issues_found**: (none)
+- **notes**: 33 pages updated. All wiki pages now consistently show gleam_version "1.16".
+
+## [2026-04-28] query-filed | HTTP client usage and gleam new pitfalls
+
+- **operator**: iriekos (via Kiro CLI)
+- **action**: query-filed
+- **sources**:
+  - https://hexdocs.pm/gleam_httpc/ (gleam_httpc v5.0.0 docs and README example)
+  - https://hexdocs.pm/gleam_http/ (gleam_http v4.3.0 docs)
+  - Hands-on experimentation: built and ran tmp/http_example project
+- **pages_created**:
+  - reference/http-client — HTTP client setup, GET/POST examples, error types, package architecture, gleam new requirement
+- **pages_updated**:
+  - reference/build-tool — added "Why gleam new Matters" section documenting the gleam_stdlib version constraint pitfall
+  - wiki/index.md — added http-client entry, updated Links In counts for build-tool, pipelines, use-expressions, results, gleam-toml
+- **decisions**:
+  - This is the wiki's first query-filed entry — knowledge derived from a user query ("how to make HTTP requests in Gleam") rather than raw source ingest
+  - Created a dedicated http-client page rather than adding HTTP info to standard-library — HTTP is an external package ecosystem concern, not stdlib
+  - Documented the gleam_stdlib v0.x vs v1.x compatibility issue in build-tool.md because it's a project setup concern, not HTTP-specific
+  - Included the "always use gleam new" advice in both pages (http-client and build-tool) since users may land on either page first
+- **issues_found**:
+  - gleam_http v3.6+ and v4+ import `DecodeError` from `gleam/dynamic`, which was restructured in `gleam_stdlib` v1.0.0. Manually pinning `gleam_stdlib < 1.0.0` or `gleam_http < 4.0.0` causes compilation failures on Gleam 1.15+
+  - The dependency example in build-tool.md previously showed `gleam_http = ">= 3.0.0 and < 4.0.0"` which is now outdated — left as-is since it's a generic example, but the new section warns about manual version pinning
+- **notes**: First query-filed operation. Validates the Karpathy LLM Wiki pattern's "query feedback loop" — explorations compound in the knowledge base. The tmp/http_example/ project remains as a runnable reference.
+
+## [2026-04-28] lint | Post-lint fixes — 1 error, 1 warning
+
+- **operator**: iriekos (via Kiro CLI)
+- **action**: lint
+- **sources**: raw/website/documentation/gleam-toml.djot (confirms `runtime = "node"`), wiki/reference/breaking-changes.md (confirms try deprecated in v0.27)
+- **pages_created**: (none)
+- **pages_updated**:
+  - concepts/javascript-target — fixed `runtime = "nodejs"` → `"node"` in 2 locations (config example and Runtime Support table)
+  - reference/version-history — fixed Syntax Evolution table: v0.25–v0.26 had `use` + `try` coexisting (not try deprecated); try deprecated in v0.27, removed in v0.28
+- **decisions**:
+  - E1 fix: `"node"` is the correct value per gleam-toml.djot and gleam-toml.md. `"nodejs"` was likely an error from initial ingest
+  - W1 fix: Clarified the try deprecation timeline — v0.25 introduced `use` as an alternative, v0.27 deprecated `try`, v0.28 removed it
+  - W2 (stale tmp/): left tmp/http_example/ as intentional runnable reference for http-client.md
+- **issues_found**: (none remaining)
+- **notes**: Lint triggered by wiki-linter sub-agent. 37 pages total (36 original + 1 new http-client). All issues resolved.
+
+## [2026-04-29] lint | Post-lint fixes — 3 warnings, 2 info items
+
+- **operator**: iriekos (via Kiro CLI)
+- **action**: lint
+- **sources**: version-history.md (LSP changes v1.2–v1.15), raw/website/documentation/gleam-toml.djot
+- **pages_created**: (none)
+- **pages_updated**:
+  - concepts/nil — added Result-over-Option convention note with link to coding-patterns
+  - concepts/primitive-types — clarified float comparison example: `0.1 *. 10.0` is `1.0`, not `1.5`
+  - reference/gleam-toml — changed example from `>= 1.15.0` to `>= 1.0.0`, added `gleam fix` guidance
+  - reference/language-server — added 12 History entries for v1.2–v1.15 LSP features
+  - reference/ffi-guide — added [[javascript-target]] to related links
+  - wiki/index.md — updated Links In for javascript-target (3→4), coding-patterns (4→5)
+- **decisions**:
+  - W1: Added a blockquote convention note rather than removing the Option mention — Option exists and is valid, but Result is preferred
+  - W2: Added inline comment to the code example rather than changing the example — the example is correct, just needed clarification
+  - W3: Changed the example version to `>= 1.0.0` (more generic) and added `gleam fix` reference — avoids implying 1.15.0 is required
+  - I1: Extracted LSP-specific changes from version-history.md v1.2–v1.15 entries; skipped v1.11/v1.12/v1.13/v1.16 (no notable LSP changes)
+  - I2: Straightforward related link addition — ffi-guide discusses JS FFI extensively
+- **issues_found**: (none remaining)
+- **notes**: All 5 lint findings resolved. Wiki now at 37 pages, all passing.

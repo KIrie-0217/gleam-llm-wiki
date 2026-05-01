@@ -9,6 +9,12 @@ sources:
   - raw/website/posts/v0.26-incremental-compilation-and-deno.djot
   - raw/website/posts/v0.34-multi-target-projects.djot
   - raw/website/posts/gleam-v1.1.djot
+  - raw/website/posts/supercharged-labels.djot
+  - raw/website/posts/context-aware-compilation.djot
+  - raw/website/posts/gleam-javascript-gets-30-percent-faster.djot
+  - raw/website/posts/no-more-dependency-management-headaches.djot
+  - raw/website/posts/formalising-external-apis.djot
+  - raw/website/posts/javascript-source-maps.djot
 related:
   - "[[externals]]"
   - "[[build-tool]]"
@@ -16,9 +22,10 @@ related:
   - "[[bit-arrays]]"
   - "[[custom-types]]"
   - "[[version-history]]"
+  - "[[ffi-guide]]"
 confidence: high
-gleam_version: "1.1"
-source_count: 7
+gleam_version: "1.16"
+source_count: 13
 created: 2026-04-28
 updated: 2026-04-28
 last_verified: 2026-04-28
@@ -38,7 +45,7 @@ name = "my_app"
 target = "javascript"
 
 [javascript]
-runtime = "nodejs"  # or "deno" or "bun"
+runtime = "node"  # or "deno" or "bun"
 typescript_declarations = true  # generate .d.ts files
 ```
 
@@ -54,7 +61,7 @@ Gleam generates human-readable, pretty-printed JavaScript with no additional run
 
 ### Custom types → JS classes
 
-Since v0.17, custom types compile to proper JavaScript classes:
+Since v0.17, custom types compile to proper JavaScript classes. Since v1.13, a formal external API is provided with `Type$Variant()` constructor functions, `Type$isVariant()` checks, and `Type$field()` accessors. See [[ffi-guide]] for the full API.
 
 ```gleam
 pub type Cat {
@@ -62,11 +69,15 @@ pub type Cat {
 }
 ```
 
-Generates a `Cat` class that can be imported and constructed from JavaScript:
-
 ```javascript
+// Pre-v1.13 (internal, may change)
 import { Cat } from "./my_module.mjs"
 let cat = new Cat("Nubi", 3)
+
+// v1.13+ (stable API)
+import { Cat$Cat, Cat$Cat$name } from "./my_module.mjs"
+let cat = Cat$Cat("Nubi", 3)
+Cat$Cat$name(cat)  // "Nubi"
 ```
 
 ### Prelude exports
@@ -74,10 +85,9 @@ let cat = new Cat("Nubi", 3)
 The generated `gleam.mjs` prelude exports core types and utilities:
 
 ```javascript
-import { Ok, Error, List, inspect } from "./gleam.mjs"
-new Ok(1)
-List.fromArray([1, 2, 3])
-inspect(someValue)  // Gleam syntax string representation
+import { Result$Ok, Result$Error, List$Empty, List$NonEmpty } from "./gleam.mjs"
+Result$Ok(1)
+List$NonEmpty(1, List$Empty())
 ```
 
 ## TypeScript Declarations
@@ -89,11 +99,30 @@ Since v0.22, Gleam can generate `.d.ts` files for all compiled modules, enabling
 typescript_declarations = true
 ```
 
+## Source Maps (v1.16+)
+
+Enable JavaScript source maps to debug Gleam code directly in browser DevTools or Node.js:
+
+```toml
+[javascript]
+source_maps = true
+```
+
+Maps exceptions, breakpoints, and debugger stepping to original `.gleam` source files.
+
+## JSDoc Output (v1.12+)
+
+Gleam documentation comments (`///`) are included in generated JavaScript as JSDoc comments, providing inline documentation in JS/TS editors.
+
+## Module Formats
+
+Gleam generates ES modules (`.mjs`) by default. Since v1.12, CommonJS modules (`.cjs`) are also supported. Since v1.16, `.mts`, `.cts`, `.jsx`, and `.tsx` source file extensions are supported for external files.
+
 ## Runtime Support
 
 | Runtime | Since | Config |
 |---------|-------|--------|
-| Node.js | v0.16 | `runtime = "nodejs"` (default) |
+| Node.js | v0.16 | `runtime = "node"` (default) |
 | Deno | v0.26 | `runtime = "deno"` |
 | Bun | v1.1 | `runtime = "bun"` |
 
@@ -124,11 +153,12 @@ Since v0.34, the compiler tracks target support at the expression level. A packa
 | Feature | Erlang | JavaScript |
 |---------|--------|------------|
 | Concurrency | BEAM processes, OTP actors | Promises, async/await |
-| Bit arrays | Full support | Full support (since v0.21+) |
+| Bit arrays | Full support | Extensive support — endianness, signed/unsigned, floats, utf8/16/32, `unit` option (some advanced options still Erlang-only) |
 | Erlang interop | Direct FFI | Not available |
 | JS interop | Not available | Direct FFI |
 | Hot code reload | Supported | Not supported |
 | Deployment | `gleam export erlang-shipment` | Standard JS bundling |
+| Source maps | N/A | Supported (v1.16+) |
 
 ## Incremental Compilation
 
@@ -145,3 +175,13 @@ Since v0.26, the JS target benefits from per-module incremental compilation — 
 - **v0.32**: Bit array constants on JS target
 - **v0.34**: Multi-target projects with per-expression tracking
 - **v1.1**: Bun runtime support, dead code elimination improvements
+- **v1.3**: `/* @__PURE__ */` annotations for bundler tree-shaking
+- **v1.4**: Bit array endianness, signed/unsigned, floats, utf8 on JS
+- **v1.5**: Bit array byte-alignment errors at compile-time
+- **v1.6**: Bit array creation 2–40x faster; unsafe integer warnings
+- **v1.9**: Non-byte-aligned bit arrays; faster list pattern matching (2x)
+- **v1.10**: Bit array `unit` option, 16-bit floats; IIFE removal
+- **v1.11**: ~30% faster JS via decision tree pattern matching; UTF-16/UTF-32 bit arrays
+- **v1.12**: JSDoc output; CommonJS module support (`.cjs`)
+- **v1.13**: Formal external API (`Type$Variant()` functions)
+- **v1.16**: JavaScript source maps; faster string pattern matching; `.mts`/`.cts`/`.jsx`/`.tsx` support
